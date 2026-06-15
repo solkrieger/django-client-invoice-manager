@@ -1,8 +1,256 @@
 {% extends "base.html" %}
 
-{% block title %}Home{% endblock %}
+{% block title %}Professional Invoice & Client Manager{% endblock %}
 
 {% block content %}
-  <h1>Invoice Manager</h1>
-  
+<style>
+  .home-shell {
+    background:
+      radial-gradient(circle at top left, rgba(13, 110, 253, 0.16), transparent 34rem),
+      linear-gradient(135deg, #f8fbff 0%, #eef4ff 45%, #fff7ed 100%);
+    border-radius: 2rem;
+    padding: 3rem 2rem;
+    overflow: hidden;
+  }
+
+  .hero-badge {
+    background: rgba(13, 110, 253, 0.12);
+    color: #0d47a1;
+    border: 1px solid rgba(13, 110, 253, 0.22);
+    border-radius: 999px;
+    display: inline-flex;
+    font-weight: 700;
+    gap: .5rem;
+    padding: .55rem 1rem;
+  }
+
+  .hero-title {
+    color: #12213f;
+    font-size: clamp(2.35rem, 5vw, 4.75rem);
+    font-weight: 800;
+    letter-spacing: -.05em;
+    line-height: .98;
+  }
+
+  .hero-copy {
+    color: #4b587c;
+    font-size: 1.15rem;
+    line-height: 1.75;
+    max-width: 44rem;
+  }
+
+  .glass-card,
+  .feature-card,
+  .calculator-card {
+    background: rgba(255, 255, 255, .86);
+    border: 1px solid rgba(15, 23, 42, .08);
+    border-radius: 1.5rem;
+    box-shadow: 0 1.25rem 3.5rem rgba(30, 64, 175, .12);
+  }
+
+  .stat-pill {
+    background: #ffffff;
+    border-radius: 1rem;
+    box-shadow: 0 .8rem 2rem rgba(15, 23, 42, .08);
+    padding: 1rem;
+  }
+
+  .feature-card {
+    height: 100%;
+    padding: 1.5rem;
+    transition: transform .2s ease, box-shadow .2s ease;
+  }
+
+  .feature-card:hover {
+    box-shadow: 0 1.25rem 3rem rgba(15, 23, 42, .14);
+    transform: translateY(-5px);
+  }
+
+  .feature-icon {
+    align-items: center;
+    border-radius: 1rem;
+    color: #fff;
+    display: inline-flex;
+    font-size: 1.35rem;
+    font-weight: 800;
+    height: 3rem;
+    justify-content: center;
+    margin-bottom: 1rem;
+    width: 3rem;
+  }
+
+  .icon-blue { background: linear-gradient(135deg, #2563eb, #06b6d4); }
+  .icon-green { background: linear-gradient(135deg, #16a34a, #84cc16); }
+  .icon-purple { background: linear-gradient(135deg, #7c3aed, #db2777); }
+  .icon-orange { background: linear-gradient(135deg, #f97316, #facc15); }
+
+  .section-eyebrow {
+    color: #2563eb;
+    font-size: .8rem;
+    font-weight: 800;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+  }
+
+  .crud-step {
+    border-left: 4px solid #0d6efd;
+    padding-left: 1rem;
+  }
+
+  .calculator-total {
+    background: linear-gradient(135deg, #12213f, #2563eb);
+    border-radius: 1.25rem;
+    color: #fff;
+    padding: 1.35rem;
+  }
+</style>
+
+<section class="home-shell mb-5">
+  <div class="row align-items-center g-5">
+    <div class="col-lg-7">
+      <span class="hero-badge mb-4">✨ Simple, professional invoicing</span>
+      <h1 class="hero-title mb-4">Manage clients, invoices, and payments with confidence.</h1>
+      <p class="hero-copy mb-4">
+        Invoice Manager is a Django web application built to organize client records, create invoices,
+        track paid and unpaid work, manage invoice line items, and export invoice PDFs from one easy place.
+      </p>
+      <div class="d-flex flex-wrap gap-3">
+        {% if user.is_authenticated %}
+          <a class="btn btn-primary btn-lg px-4" href="{% url 'dashboard' %}">Open Dashboard</a>
+          <a class="btn btn-outline-primary btn-lg px-4" href="{% url 'invoice_create' %}">Create Invoice</a>
+        {% else %}
+          <a class="btn btn-primary btn-lg px-4" href="{% url 'register' %}">Get Started</a>
+          <a class="btn btn-outline-primary btn-lg px-4" href="{% url 'login' %}">Log In</a>
+        {% endif %}
+      </div>
+    </div>
+
+    <div class="col-lg-5">
+      <div class="glass-card p-4">
+        <div class="d-flex justify-content-between align-items-start mb-4">
+          <div>
+            <p class="text-muted mb-1">Project snapshot</p>
+            <h2 class="h4 mb-0">Full CRUD invoice workflow</h2>
+          </div>
+          <span class="badge text-bg-success rounded-pill">Live App</span>
+        </div>
+        <div class="row g-3">
+          <div class="col-6"><div class="stat-pill"><strong>Clients</strong><br><span class="text-muted">Store details</span></div></div>
+          <div class="col-6"><div class="stat-pill"><strong>Invoices</strong><br><span class="text-muted">Create records</span></div></div>
+          <div class="col-6"><div class="stat-pill"><strong>Items</strong><br><span class="text-muted">Calculate totals</span></div></div>
+          <div class="col-6"><div class="stat-pill"><strong>PDFs</strong><br><span class="text-muted">Download files</span></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="mb-5">
+  <div class="text-center mb-4">
+    <p class="section-eyebrow mb-2">What this project does</p>
+    <h2 class="fw-bold">A clean business tool with practical features</h2>
+    <p class="text-muted mx-auto" style="max-width: 720px;">
+      The app focuses on useful, real-world invoice management features while keeping the experience simple,
+      friendly, and easy to understand.
+    </p>
+  </div>
+
+  <div class="row g-4">
+    <div class="col-md-6 col-xl-3">
+      <div class="feature-card">
+        <span class="feature-icon icon-blue">C</span>
+        <h3 class="h5">Client Management</h3>
+        <p class="text-muted mb-0">Create and organize client profiles with names, email addresses, and phone numbers.</p>
+      </div>
+    </div>
+    <div class="col-md-6 col-xl-3">
+      <div class="feature-card">
+        <span class="feature-icon icon-green">$</span>
+        <h3 class="h5">Invoice Tracking</h3>
+        <p class="text-muted mb-0">Build invoices for clients, set issue and due dates, and mark invoices as paid or unpaid.</p>
+      </div>
+    </div>
+    <div class="col-md-6 col-xl-3">
+      <div class="feature-card">
+        <span class="feature-icon icon-purple">✓</span>
+        <h3 class="h5">CRUD Operations</h3>
+        <p class="text-muted mb-0">Add, view, edit, and delete clients, invoices, and invoice items through protected pages.</p>
+      </div>
+    </div>
+    <div class="col-md-6 col-xl-3">
+      <div class="feature-card">
+        <span class="feature-icon icon-orange">PDF</span>
+        <h3 class="h5">PDF Export</h3>
+        <p class="text-muted mb-0">Download invoice PDFs for a more professional workflow and easy sharing.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="row g-4 align-items-stretch mb-5">
+  <div class="col-lg-6">
+    <div class="glass-card p-4 h-100">
+      <p class="section-eyebrow mb-2">CRUD explained</p>
+      <h2 class="fw-bold mb-4">Built like a real database-backed web app</h2>
+      <div class="vstack gap-3">
+        <div class="crud-step"><strong>Create</strong><p class="text-muted mb-0">Add new clients, invoices, and line items.</p></div>
+        <div class="crud-step"><strong>Read</strong><p class="text-muted mb-0">View organized lists and detailed invoice pages.</p></div>
+        <div class="crud-step"><strong>Update</strong><p class="text-muted mb-0">Edit client information, invoice details, and item records.</p></div>
+        <div class="crud-step"><strong>Delete</strong><p class="text-muted mb-0">Remove records safely when they are no longer needed.</p></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="col-lg-6">
+    <div class="calculator-card p-4 h-100">
+      <p class="section-eyebrow mb-2">Quick calculator</p>
+      <h2 class="fw-bold mb-3">Estimate an invoice total</h2>
+      <p class="text-muted">Try a fast total estimate before adding invoice items in the app.</p>
+      <div class="row g-3">
+        <div class="col-sm-4">
+          <label class="form-label" for="calcQuantity">Quantity</label>
+          <input class="form-control form-control-lg" id="calcQuantity" min="0" step="1" type="number" value="1">
+        </div>
+        <div class="col-sm-4">
+          <label class="form-label" for="calcPrice">Price</label>
+          <input class="form-control form-control-lg" id="calcPrice" min="0" step="0.01" type="number" value="75">
+        </div>
+        <div class="col-sm-4">
+          <label class="form-label" for="calcTax">Tax %</label>
+          <input class="form-control form-control-lg" id="calcTax" min="0" step="0.01" type="number" value="0">
+        </div>
+      </div>
+      <div class="calculator-total mt-4">
+        <p class="mb-1 opacity-75">Estimated total</p>
+        <div class="display-6 fw-bold" id="calcTotal">$75.00</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  const quantityInput = document.getElementById('calcQuantity');
+  const priceInput = document.getElementById('calcPrice');
+  const taxInput = document.getElementById('calcTax');
+  const totalOutput = document.getElementById('calcTotal');
+
+  function updateInvoiceEstimate() {
+    const quantity = Number(quantityInput.value) || 0;
+    const price = Number(priceInput.value) || 0;
+    const taxRate = Number(taxInput.value) || 0;
+    const subtotal = quantity * price;
+    const total = subtotal + (subtotal * taxRate / 100);
+
+    totalOutput.textContent = total.toLocaleString('en-US', {
+      style: 'currency',
+      currency: 'USD'
+    });
+  }
+
+  [quantityInput, priceInput, taxInput].forEach((input) => {
+    input.addEventListener('input', updateInvoiceEstimate);
+  });
+
+  updateInvoiceEstimate();
+</script>
 {% endblock %}
